@@ -1,14 +1,22 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { Hero } from "@/components/landing/Hero";
+import { DashboardLayout } from "@/components/layout/DashboardLayout";
+import { Dashboard } from "./Dashboard";
 
 const Index = () => {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
-  );
+  // For demo purposes, we'll show the landing page by default
+  // When authentication is implemented, this will check if user is logged in
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  if (isAuthenticated) {
+    return (
+      <DashboardLayout>
+        <Dashboard />
+      </DashboardLayout>
+    );
+  }
+
+  return <Hero />;
 };
 
 export default Index;
