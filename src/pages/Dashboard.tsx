@@ -1,13 +1,25 @@
-import { Wallet, ShoppingCart, CheckCircle, Clock } from "lucide-react"
+import { Wallet, ShoppingCart, CheckCircle, Clock, ArrowLeft } from "lucide-react"
 import { StatsCard } from "@/components/dashboard/StatsCard"
 import { RecentActivity } from "@/components/dashboard/RecentActivity"
 import { Button } from "@/components/ui/button"
 
-export const Dashboard = () => {
+interface DashboardProps {
+  onBackToLanding?: () => void
+}
+
+export const Dashboard = ({ onBackToLanding }: DashboardProps) => {
   return (
     <div className="flex-1 space-y-6 p-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
+        <div className="flex items-center space-x-4">
+          <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
+          {onBackToLanding && (
+            <Button variant="ghost" size="sm" onClick={onBackToLanding} className="text-muted-foreground">
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Back to Landing
+            </Button>
+          )}
+        </div>
         <div className="flex items-center space-x-2">
           <Button variant="outline">Export Data</Button>
           <Button className="primary-gradient hover-glow">

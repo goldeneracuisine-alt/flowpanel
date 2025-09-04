@@ -1,8 +1,13 @@
-import { ArrowRight, BarChart3, Shield, Zap } from "lucide-react"
+import { ArrowRight, BarChart3, Shield, Zap, Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import heroDashboard from "@/assets/hero-dashboard.jpg"
 
-export const Hero = () => {
+interface HeroProps {
+  onViewDemo?: () => void
+}
+
+export const Hero = ({ onViewDemo }: HeroProps) => {
   return (
     <div className="min-h-screen bg-background">
       {/* Navigation */}
@@ -17,7 +22,9 @@ export const Hero = () => {
               <Button variant="ghost">Features</Button>
               <Button variant="ghost">Pricing</Button>
               <Button variant="outline">Login</Button>
-              <Button className="primary-gradient hover-glow">Get Started</Button>
+              <Button className="primary-gradient hover-glow" onClick={onViewDemo}>
+                View Demo
+              </Button>
             </div>
           </div>
         </div>
@@ -27,27 +34,28 @@ export const Hero = () => {
       <section className="container mx-auto px-6 py-20">
         <div className="text-center space-y-8">
           <div className="space-y-4">
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight animate-fade-in">
               <span className="hero-gradient bg-clip-text text-transparent">
                 Grow Your Social
               </span>
               <br />
               Media Presence
             </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed animate-fade-in">
               Professional social media marketing services with advanced automation, 
               real-time analytics, and guaranteed results. Boost your followers, 
               likes, and engagement across all platforms.
             </p>
           </div>
           
-          <div className="flex items-center justify-center space-x-4">
-            <Button size="lg" className="primary-gradient hover-glow text-lg px-8 py-6">
+          <div className="flex items-center justify-center space-x-4 animate-fade-in">
+            <Button size="lg" className="primary-gradient hover-glow text-lg px-8 py-6" onClick={onViewDemo}>
               Start Growing Now
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             <Button size="lg" variant="outline" className="text-lg px-8 py-6">
-              View Services
+              <Play className="mr-2 h-5 w-5" />
+              Watch Demo
             </Button>
           </div>
 
@@ -64,6 +72,38 @@ export const Hero = () => {
               <BarChart3 className="h-4 w-4" />
               <span>Real-Time Analytics</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Dashboard Preview */}
+      <section className="container mx-auto px-6 py-20">
+        <div className="text-center space-y-8">
+          <div className="space-y-4">
+            <h2 className="text-3xl md:text-4xl font-bold">
+              Professional Dashboard
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Manage your campaigns, track performance, and scale your social media presence 
+              with our intuitive dashboard designed for professionals.
+            </p>
+          </div>
+          
+          <div className="relative group cursor-pointer" onClick={onViewDemo}>
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-300"></div>
+            <img 
+              src={heroDashboard} 
+              alt="DripPanel Dashboard Interface"
+              className="relative rounded-2xl shadow-2xl border border-border/50 hover-lift w-full max-w-5xl mx-auto"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent rounded-2xl"></div>
+            <Button 
+              size="lg" 
+              className="absolute bottom-8 left-1/2 transform -translate-x-1/2 primary-gradient hover-glow"
+            >
+              <Play className="mr-2 h-5 w-5" />
+              Try Live Demo
+            </Button>
           </div>
         </div>
       </section>

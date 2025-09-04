@@ -4,19 +4,25 @@ import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Dashboard } from "./Dashboard";
 
 const Index = () => {
-  // For demo purposes, we'll show the landing page by default
-  // When authentication is implemented, this will check if user is logged in
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const handleViewDemo = () => {
+    setIsAuthenticated(true);
+  };
+
+  const handleBackToLanding = () => {
+    setIsAuthenticated(false);
+  };
 
   if (isAuthenticated) {
     return (
       <DashboardLayout>
-        <Dashboard />
+        <Dashboard onBackToLanding={handleBackToLanding} />
       </DashboardLayout>
     );
   }
 
-  return <Hero />;
+  return <Hero onViewDemo={handleViewDemo} />;
 };
 
 export default Index;
